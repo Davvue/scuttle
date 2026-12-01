@@ -1,0 +1,7 @@
+[package]
+name = "scuttle-server"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+scuttle-core = { version = "0.1.0", path = "../scuttle-core" }

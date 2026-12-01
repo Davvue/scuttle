@@ -1,0 +1,11 @@
+[package]
+name = "scuttle-cli"
+edition.workspace = true
+version.workspace = true
+
+[[bin]]
+name = "scuttle"
+path = "src/main.rs"
+
+[dependencies]
+scuttle-core = { version = "0.1.0", path = "../scuttle-core" }

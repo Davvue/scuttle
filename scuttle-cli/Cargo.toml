@@ -9,3 +9,5 @@ path = "src/main.rs"
 
 [dependencies]
 scuttle-core = { version = "0.1.0", path = "../scuttle-core" }
+serde = { workspace = true }
+tokio = { workspace = true }

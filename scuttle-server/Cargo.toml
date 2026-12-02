@@ -6,4 +6,5 @@ version.workspace = true
 [dependencies]
 scuttle-core = { version = "0.1.0", path = "../scuttle-core" }
 serde = { workspace = true }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
 tokio = { workspace = true }

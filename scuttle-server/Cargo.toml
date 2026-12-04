@@ -4,7 +4,9 @@ edition.workspace = true
 version.workspace = true
 
 [dependencies]
+dotenvy = "0.15.7"
 scuttle-core = { version = "0.1.0", path = "../scuttle-core" }
 serde = { workspace = true }
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
 tokio = { workspace = true }
+uuid = { version = "1.29.3", features = ["v7"] }

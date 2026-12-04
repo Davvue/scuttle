@@ -8,5 +8,6 @@ dotenvy = "0.15.7"
 scuttle-core = { version = "0.1.0", path = "../scuttle-core" }
 serde = { workspace = true }
 sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite"] }
+thiserror = "2"
 tokio = { workspace = true }
 uuid = { version = "1.29.3", features = ["v7"] }

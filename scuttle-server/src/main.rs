@@ -1,41 +1,43 @@
-use std::process::ExitCode;
-use sqlx::migrate::Migrator;
+mod error;
+
+use crate::error::StartupError;
 use sqlx::SqlitePool;
+use sqlx::migrate::Migrator;
+use std::error::Error;
+use std::process::ExitCode;
 
 static MIGRATOR: Migrator = sqlx::migrate!();
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    // Load .env at runtime (searches the current directory and its parents).
-    // A missing file is fine: variables may come from the real environment instead.
-    if let Err(err) = dotenvy::dotenv() {
-        if !err.not_found() {
-            eprintln!("failed to load .env file: {}", err);
-            return ExitCode::FAILURE;
-        }
-    }
-
-    let db_url = match std::env::var("DATABASE_URL") {
-        Ok(url) => url,
-        Err(_) => {
-            eprintln!("DATABASE_URL is not set (set it in the environment or a .env file)");
-            return ExitCode::FAILURE;
-        }
-    };
-
-    let db_pool = match SqlitePool::connect(&db_url).await {
-        Ok(pool) => pool,
-        Err(err) => {
-            eprintln!("db connection failed: {}", err);
-            return ExitCode::FAILURE;
-        }
-    };
-
-    match MIGRATOR.run(&db_pool).await {
+    match run().await {
         Ok(()) => ExitCode::SUCCESS,
         Err(err) => {
-            eprintln!("migrator run failed: {}", err);
+            eprintln!("error: {err}");
+            let mut source = err.source();
+            while let Some(cause) = source {
+                eprintln!("  caused by: {cause}");
+                source = cause.source();
+            }
             ExitCode::FAILURE
         }
     }
+}
+
+async fn run() -> Result<(), StartupError> {
+    if let Err(err) = dotenvy::dotenv() {
+        if !err.not_found() {
+            return Err(StartupError::Dotenv(err));
+        }
+    }
+
+    let db_url = std::env::var("DATABASE_URL").map_err(StartupError::MissingDatabaseUrl)?;
+
+    let db_pool = SqlitePool::connect(&db_url)
+        .await
+        .map_err(StartupError::DbConnect)?;
+
+    MIGRATOR.run(&db_pool).await?;
+
+    Ok(())
 }

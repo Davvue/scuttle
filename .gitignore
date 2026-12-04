@@ -31,6 +31,10 @@ rustc-ice-*.txt
 # IDEA files
 .idea
 
+# DB files
+*.db
+*.db-*
+
 # Environment files
 .env
 .env.*

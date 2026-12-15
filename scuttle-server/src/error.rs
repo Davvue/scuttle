@@ -14,4 +14,10 @@ pub enum StartupError {
 
     #[error("failed to run database migrations")]
     Migrate(#[from] sqlx::migrate::MigrateError),
+
+    #[error("failed to bind to {0}")]
+    Bind(&'static str, #[source] std::io::Error),
+
+    #[error("server stopped unexpectedly")]
+    Serve(#[source] std::io::Error),
 }

@@ -4,6 +4,7 @@ edition.workspace = true
 version.workspace = true
 
 [dependencies]
+axum = "0.8.9"
 dotenvy = "0.15.7"
 scuttle-core = { version = "0.1.0", path = "../scuttle-core" }
 serde = { workspace = true }
